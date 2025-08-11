@@ -1,13 +1,7 @@
 import { makeAutoObservable } from "mobx";
 import { apiEndpoints } from "~/config";
-
-interface ProfileApiResponse {
-  profile_details: {
-    name: string;
-    profile_image_url: string;
-    short_bio: string;
-  };
-}
+import { ProfileModel } from "./models/ProfileModel";
+import type { ProfileApiResponse } from "./types/ProfileTypes";
 
 export class ProfileStore {
     isLoading: boolean = true;
@@ -46,18 +40,6 @@ export class ProfileStore {
     }
 }
 
-export class ProfileModel {
-    name: string;
-    avatarUrl: string;
-    shortBio: string;
-
-    constructor(data: ProfileApiResponse) {
-        const { profile_details } = data;
-        this.name = profile_details.name;
-        this.avatarUrl = profile_details.profile_image_url;
-        this.shortBio = profile_details.short_bio;
-    }
-}
 
 export const profileStore = new ProfileStore();
 export default profileStore;
