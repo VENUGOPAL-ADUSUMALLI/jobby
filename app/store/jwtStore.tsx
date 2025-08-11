@@ -9,12 +9,13 @@ class JwtStore {
     }
 
     get isAuthenticated() {
-        return !!this.jwtToken;
+        return this.jwtToken;
     }
 
     initStore() {
         if (typeof window !== "undefined") {
-            this.jwtToken = window.localStorage.getItem("at");
+            const accessToken = window.localStorage.getItem("at");
+            this.jwtToken = accessToken ? JSON.parse(accessToken) : '';
         }
     }
 

@@ -5,6 +5,7 @@ export default [
         route("/login", "routes/login.tsx"),
         layout("layout/mainLayout.tsx", [
             index("routes/home.tsx"),
+            route("/jobs", "routes/jobs.tsx")
         ])
     ])
 
