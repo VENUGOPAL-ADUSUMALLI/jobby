@@ -22,6 +22,13 @@ class JwtStore {
         this.jwtToken = token;
     }
 
+    clearJwtToken() {
+        this.jwtToken = null;
+        if (typeof window !== "undefined") {
+            window.localStorage.removeItem("at");
+        }
+    }
+
 }
 
 const jwtStore = new JwtStore();
