@@ -60,7 +60,7 @@ const JobsFilter = observer(() => {
                 <h3 className="font-semibold mb-3">Salary Range</h3>
                 <div className="space-y-2 text-sm">
                     {PACKAGE_CONFIG.map(({ label, value }) => (
-                        <label className="flex items-center gap-2">
+                        <label className="flex items-center gap-2" key={value}>
                             <input
                                 type="radio"
                                 name="salary"

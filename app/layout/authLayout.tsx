@@ -28,7 +28,7 @@ const AuthLayout = observer(function ({ children }: { children: React.ReactNode 
     }, [isAuthenticated, pathname, navigate]);
 
     if (isAuthenticated === null) {
-        return <div>Loading...</div>;
+        return null;
     }
 
     return <Outlet />;

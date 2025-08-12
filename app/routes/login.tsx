@@ -8,7 +8,6 @@ import jwtStore from '~/store/jwtStore';
 import loginStore from '~/store/loginStore';
 
 const Login = observer(function () {
-    // const {username, passw} = loginStore;
     const store = loginStore;
     const tokenStore = jwtStore;
 
@@ -23,7 +22,7 @@ const Login = observer(function () {
         store.setPassword(e.target.value);
     };
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault(); // Prevent default form submit to avoid 500 error
+        e.preventDefault(); 
 
         await store.performLogin();
 
@@ -40,7 +39,6 @@ const Login = observer(function () {
         
     };
 
-    // console.log("Login component", store.username, store.password);
     return (
         <div className="flex h-screen flex-col justify-center items-center">
             <div className="flex flex-col px-6 py-12 lg:px-8 bg-gray-900 max-w-lg w-full rounded-lg">

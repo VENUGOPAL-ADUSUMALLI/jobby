@@ -42,6 +42,10 @@ export class JobStore {
         this.searchQuery = query;
     }
 
+    addJob(job: JobModel) {
+        this.jobs[job.id] = job;
+    }
+
     async fetchJobs(jwtToken: string = '') {
         const jwt = jwtToken || jwtStore.jwtToken;
         this.setLoading(true);
@@ -70,15 +74,18 @@ export class JobStore {
 
             const apiRes = await res.json();
 
-            const transformedJobs = apiRes.jobs.reduce((acc: Record<string, JobModel>, job: JobModel) => {
-                acc[job.id] = new JobModel(job);
-                return acc;
-            }, {});
 
-            this.setJobs(transformedJobs);
+            apiRes.jobs.forEach((job: any) => {
+                console.log("JobModel", this.jobs[job.id]);
+                if (this.jobs[job.id]) {
+                    this.jobs[job.id].updateDetails({job_details:job}, false);
+                } else {
+                    this.jobs[job.id] = new JobModel(job);
+                }
+            });
 
-            // Process data as needed
         } catch (error) {
+            console.error("Error in fetchJobs:", error);
             this.setError(error instanceof Error ? error.message : "Unknown error");
         } finally {
             this.setLoading(false);

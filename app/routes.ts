@@ -5,8 +5,10 @@ export default [
         route("/login", "routes/login.tsx"),
         layout("layout/mainLayout.tsx", [
             index("routes/home.tsx"),
-            route("/jobs", "routes/jobs.tsx")
-        ])
+            route("/jobs", "routes/jobs.tsx"),
+            route("/jobs/:id", "routes/jobDetails.tsx"),
+        ]),
+        route("*", "routes/catchAll.tsx"),
     ])
 
 ] satisfies RouteConfig;
