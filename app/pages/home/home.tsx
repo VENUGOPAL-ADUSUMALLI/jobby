@@ -1,6 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router';
-import Button from '~/components/button';
+import Button from '~/components/common/button';
 
 function OverviewHome() {
     const navigate = useNavigate();

@@ -2,7 +2,7 @@ import { set } from 'mobx';
 import { observer } from 'mobx-react';
 import React from 'react'
 import { useNavigate } from 'react-router';
-import Spinner from '~/components/spinner';
+import Spinner from '~/components/common/spinner';
 import useLocalStorage from '~/hooks/useLocalStorage';
 import jwtStore from '~/store/jwtStore';
 import loginStore from '~/store/loginStore';

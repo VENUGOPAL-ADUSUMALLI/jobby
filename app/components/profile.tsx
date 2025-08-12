@@ -1,7 +1,7 @@
 import { observer } from 'mobx-react'
 import React, { useEffect } from 'react'
-import Button from '~/components/button';
-import Loader from '~/components/loader';
+import Button from '~/components/common/button';
+import Loader from '~/components/common/loader';
 import jwtStore from '~/store/jwtStore';
 import profileStore from '~/store/profileStore'
 
