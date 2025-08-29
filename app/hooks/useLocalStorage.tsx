@@ -5,6 +5,9 @@ function useLocalStorage<T>(key: string, initialValue: T) {
 
     const [storedValue, setStoredValue] = useState<T>(() => {
         try {
+            if (!isClient) {
+                return initialValue;
+            }
             const item = window.localStorage.getItem(key);
             return item ? JSON.parse(item) : initialValue;
         } catch (error) {

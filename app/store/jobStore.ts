@@ -1,4 +1,4 @@
-import { makeAutoObservable, set } from "mobx";
+import { makeAutoObservable, runInAction } from "mobx";
 import { apiEndpoints } from "~/config";
 import { JobModel } from "./models/JobModel";
 import jwtStore from "./jwtStore";
@@ -72,23 +72,48 @@ export class JobStore {
                 throw new Error("Failed to fetch jobs");
             }
 
-            const apiRes = await res.json();
+            const raw = await res.json();
 
+            // Accept multiple shapes: { jobs: [] } | { data: { jobs: [] } } | []
+            const jobsArray: any[] = Array.isArray(raw)
+                ? raw
+                : Array.isArray(raw?.jobs)
+                    ? raw.jobs
+                    : Array.isArray(raw?.data?.jobs)
+                        ? raw.data.jobs
+                        : [];
 
-            apiRes.jobs.forEach((job: any) => {
-                console.log("JobModel", this.jobs[job.id]);
-                if (this.jobs[job.id]) {
-                    this.jobs[job.id].updateDetails({job_details:job}, false);
-                } else {
-                    this.jobs[job.id] = new JobModel(job);
-                }
+            const normalize = (j: any) => ({
+                id: j.id ?? j.jobId ?? j._id,
+                title: j.title ?? j.job_title,
+                rating: j.rating ?? j.avgRating,
+                company_logo_url: j.company_logo_url ?? j.companyLogoUrl ?? j.company_logo,
+                location: j.location,
+                job_description: j.job_description ?? j.description ?? j.jobDescription,
+                employment_type: j.employment_type ?? j.employmentType,
+                package_per_annum: j.package_per_annum ?? j.packagePerAnnum ?? j.ctc,
+            });
+
+            runInAction(() => {
+                jobsArray.forEach((job: any) => {
+                    const data = normalize(job);
+                    if (this.jobs[data.id]) {
+                        this.jobs[data.id].updateDetails({ job_details: data }, false);
+                    } else {
+                        this.jobs[data.id] = new JobModel(data);
+                    }
+                });
             });
 
         } catch (error) {
             console.error("Error in fetchJobs:", error);
-            this.setError(error instanceof Error ? error.message : "Unknown error");
+            runInAction(() => {
+                this.setError(error instanceof Error ? error.message : "Unknown error");
+            });
         } finally {
-            this.setLoading(false);
+            runInAction(() => {
+                this.setLoading(false);
+            });
         }
     }
 }

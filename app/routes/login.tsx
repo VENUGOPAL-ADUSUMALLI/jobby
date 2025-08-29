@@ -1,7 +1,7 @@
 import { set } from 'mobx';
 import { observer } from 'mobx-react';
 import React from 'react'
-import { useNavigate } from 'react-router';
+import { useNavigate, Link } from 'react-router';
 import Spinner from '~/components/common/spinner';
 import useLocalStorage from '~/hooks/useLocalStorage';
 import jwtStore from '~/store/jwtStore';
@@ -15,15 +15,15 @@ const Login = observer(function () {
     const navigate = useNavigate();
 
 
-    const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        store.setUsername(e.target.value);
+    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        store.setEmail(e.target.value);
     }
     const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         store.setPassword(e.target.value);
     };
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault(); 
-
+        
         await store.performLogin();
 
         if (store.jwtToken) {
@@ -49,9 +49,9 @@ const Login = observer(function () {
                 <div className="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div>
-                            <label htmlFor="username" className="block text-sm/6 font-medium text-gray-200">Username</label>
+                            <label htmlFor="email" className="block text-sm/6 font-medium text-gray-200">Email</label>
                             <div className="mt-2">
-                                <input id="username" type="text" name="username" required autoComplete="text" className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-700 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" value={store.username} onChange={handleUsernameChange} />
+                                <input id="email" type="email" name="email" required autoComplete="email" className="block w-full rounded-md bg-white px-3 py-1.5 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-700 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-600 sm:text-sm/6" value={store.email} onChange={handleEmailChange} />
                             </div>
                         </div>
                         <div>
@@ -75,12 +75,16 @@ const Login = observer(function () {
                             {
                                 <button 
                                 type="submit" 
-                                className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 mb-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                                 className="flex w-full justify-center rounded-md bg-indigo-600 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-xs hover:bg-indigo-500 mb-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
                                 disabled={store.isLoading}
                                 >
                                     {store.isLoading ? <Spinner /> : "Login"}
                                 </button>
                             }   
+                            <p className="text-center text-sm text-gray-300">
+                                Don't have an account?{' '}
+                                <Link to="/signup" className="text-indigo-400 hover:text-indigo-300 font-medium">Create account</Link>
+                            </p>
                         </div>
                     </form>
                 </div>

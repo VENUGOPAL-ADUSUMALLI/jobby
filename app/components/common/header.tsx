@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router'
 import jwtStore from '~/store/jwtStore';
 import Button from './button';
 
@@ -18,9 +19,9 @@ function Header() {
         <header>
             <nav className="bg-white border-gray-200 px-4 lg:px-6 py-2.5 dark:bg-gray-800">
                 <div className="flex flex-wrap justify-between items-center mx-auto max-w-screen-2xl">
-                    <a href="/" className="flex items-center">
+                    <Link to="/" className="flex items-center">
                         <img src="/logo-img.png" className="mr-3 h-6 sm:h-9" alt="Flowbite Logo" />
-                    </a>
+                    </Link>
                     <div className="flex items-center lg:order-2">
                         <Button className="bg-primary hover:bg-primary/80 text-white font-bold py-2 px-4 rounded" onClick={handleLogout}>
                             Logout
@@ -60,7 +61,7 @@ function Header() {
 const NavItem = ({ href = "#", children }: { href?: string, children: React.ReactNode }) => {
     return (
         <li>
-            <a href={href} className="block py-2 pr-4 pl-3 text-white rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white" aria-current="page">{children}</a>
+            <Link to={href} className="block py-2 pr-4 pl-3 text-white rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white" aria-current="page">{children}</Link>
         </li>
     )
 };

@@ -27,11 +27,11 @@ export class JobModel {
         this.id = data.id;
         this.title = data.title;
         this.rating = data.rating;
-        this.companyLogoUrl = data.company_logo_url;
+        this.companyLogoUrl = data.company_logo_url ?? data.companyLogoUrl ?? data.company_logo;
         this.location = data.location;
-        this.jobDescription = data.job_description;
-        this.employmentType = data.employment_type;
-        this.packagePerAnnum = data.package_per_annum;
+        this.jobDescription = data.job_description ?? data.jobDescription ?? data.description;
+        this.employmentType = data.employment_type ?? data.employmentType;
+        this.packagePerAnnum = data.package_per_annum ?? data.packagePerAnnum ?? data.ctc;
 
         // Details fields
         if (data.company_website_url) this.companyWebsiteUrl = data.company_website_url;

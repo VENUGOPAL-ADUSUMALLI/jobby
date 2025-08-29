@@ -1,4 +1,4 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, runInAction } from "mobx";
 import { apiEndpoints } from "~/config";
 import { ProfileModel } from "./models/ProfileModel";
 import type { ProfileApiResponse } from "./types/ProfileTypes";
@@ -30,12 +30,18 @@ export class ProfileStore {
             }
             const apiRes:ProfileApiResponse = await res.json();
 
-            this.data = new ProfileModel(apiRes);
+            runInAction(() => {
+                this.data = new ProfileModel(apiRes);
+            });
 
         } catch (error) {
-            this.error = error instanceof Error ? error.message : "Unknown error";
-        }finally{
-            this.isLoading = false;
+            runInAction(() => {
+                this.error = error instanceof Error ? error.message : "Unknown error";
+            });
+        } finally {
+            runInAction(() => {
+                this.isLoading = false;
+            });
         }
     }
 }

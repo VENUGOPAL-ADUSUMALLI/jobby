@@ -1,13 +1,17 @@
 import { action, makeAutoObservable } from "mobx";
 import { apiEndpoints } from "~/config";
 
-interface LoginApiResponse {
-    jwt_token: string;
+interface LoginApiResponseCCBP { jwt_token: string }
+interface LoginApiResponseLocal {
+    data?: { access_token?: string; refresh_token?: string };
+    access_token?: string;
+    refresh_token?: string;
 }
 
 class LoginStore {
     // @observable
-    username: string = "";
+    username: string = ""; // kept for backward-compat if needed
+    email: string = "";
     // @observable
     password: string = "";
     // @observable
@@ -24,6 +28,10 @@ class LoginStore {
     // @action.bound
     setUsername(username: string) {
         this.username = username;
+    }
+
+    setEmail(email: string) {
+        this.email = email;
     }
 
     // @action.bound
@@ -50,7 +58,7 @@ class LoginStore {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    username: this.username,
+                    email: this.email || this.username,
                     password: this.password
                 })
             });
@@ -59,10 +67,19 @@ class LoginStore {
                 throw new Error("Invalid username or password");
             }
 
-            const response: LoginApiResponse = await res.json();
-            const { jwt_token } = response;
+            const response: LoginApiResponseCCBP | LoginApiResponseLocal = await res.json();
+            // Try multiple shapes: CCBP { jwt_token }, local { data: { access_token } } or flat { access_token }
+            const jwtToken =
+                (response as LoginApiResponseCCBP)?.jwt_token ||
+                (response as LoginApiResponseLocal)?.data?.access_token ||
+                (response as LoginApiResponseLocal)?.access_token ||
+                null;
 
-            this.jwtToken = jwt_token;
+            if (!jwtToken) {
+                throw new Error("Login response missing token");
+            }
+
+            this.jwtToken = jwtToken;
 
         } catch (error: any) {
             this.setError(error.message || "Something went wrong");
